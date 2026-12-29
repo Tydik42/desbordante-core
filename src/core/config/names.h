@@ -87,6 +87,10 @@ constexpr auto kTimeLimitSeconds = "time_limit";
 // GFD
 constexpr auto kGfdData = "gfd";
 constexpr auto kGraphData = "graph";
+// GK
+constexpr auto kGkGraphData = "gk_graph";
+constexpr auto kGkGraphPath = "gk_graph_path";
+constexpr auto kGkKeyData = "gk_key";
 // gSpan
 constexpr auto kGraphDatabase = "graph_database";
 constexpr auto kGSpanMinimumSupport = "minsup";
