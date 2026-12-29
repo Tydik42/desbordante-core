@@ -16,8 +16,11 @@ target_link_libraries(${NAME} PRIVATE ${DESBORDANTE_PREFIX}::gk::graph spdlog::s
 
 set(NAME gk.eval)
 desbordante_add_lib(NAME)
-target_sources(${NAME} PRIVATE evaluation/eval_gk.cpp evaluation/validation.cpp)
-target_link_libraries(${NAME} PRIVATE ${DESBORDANTE_PREFIX}::gk::key spdlog::spdlog_header_only)
+target_sources(${NAME} PRIVATE evaluation/eval_gk.cpp evaluation/validation.cpp
+                               optimizations/neighborhood.cpp optimizations/pairing_filter.cpp
+                               optimizations/subgraph_reduction.cpp)
+target_link_libraries(${NAME} PRIVATE ${DESBORDANTE_PREFIX}::gk::key
+                                     ${DESBORDANTE_PREFIX}::config spdlog::spdlog_header_only)
 
 set(NAME gk.validator)
 desbordante_add_lib(NAME STATIC)

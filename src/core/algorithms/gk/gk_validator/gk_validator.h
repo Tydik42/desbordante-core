@@ -34,8 +34,12 @@ private:
     std::optional<gk::ValidationResult> result_;
     // An absent key also represents a valid load with no embeddings.
     bool data_ready_ = false;
+    bool use_localization_ = false;
+    bool use_pairing_filter_ = false;
+    bool use_subgraph_reduction_ = false;
 
     void RegisterOptions();
+    void MakeExecuteOptsAvailable() final;
     void LoadDataInternal() final;
     void ExecuteInternal() final;
     void ResetState() final;

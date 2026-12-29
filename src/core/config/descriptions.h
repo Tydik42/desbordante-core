@@ -135,6 +135,10 @@ constexpr auto kDGraphData = "Path to dot-file with graph";
 constexpr auto kDGkGraphData = "Graph built from graph-key triples";
 constexpr auto kDGkGraphPath = "Path to a graph in the six-column GK CSV format";
 constexpr auto kDGkKeyData = "Graph key to validate";
+constexpr auto kDGkUseLocalization = "Search within induced root neighborhoods";
+constexpr auto kDGkUsePairingFilter =
+        "Filter localized root pairs using P^Q; skip single-triple keys unless reduction is requested";
+constexpr auto kDGkUseSubgraphReduction = "Reduce localized graphs using the pairing relation";
 // GFD miner
 constexpr auto kDDoCollectViolations = "Flag which tells whether to collect violations or not";
 constexpr auto kDGfdK = "Max size of mined gfds";
