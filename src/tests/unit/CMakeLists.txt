@@ -467,6 +467,28 @@ desbordante_add_test(
     Boost::headers
 )
 
+# --- GK ---
+desbordante_add_test(
+    gk.graph
+    SRCS
+    test_gk_graph.cpp
+    LIBS
+    ${DESBORDANTE_PREFIX}::gk::graph
+    ${DESBORDANTE_PREFIX}::gk::parser
+)
+
+desbordante_add_test(
+    gk.validator
+    SRCS
+    test_gk_validator.cpp
+    LIBS
+    ${DESBORDANTE_PREFIX}::gk::validator
+    ${DESBORDANTE_PREFIX}::gk::eval
+    ${DESBORDANTE_PREFIX}::config
+    spdlog::spdlog_header_only
+    Boost::headers
+)
+
 # --- IND ---
 desbordante_add_test(
     ind.algos
