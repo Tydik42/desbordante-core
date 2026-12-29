@@ -5828,6 +5828,101 @@ The test found that the constructed dependency is not satisfied because in the g
 \x1b[93mClose the image window to finish.\x1b[0m
 '''
 
+snapshots['test_example[basic/verifying_gk.py-None-verifying_gk_output] verifying_gk_output'] = '''Default algorithm: GkValidator
+In-memory triples:
+Triple(subject=Node(kind=kEntity, id_or_val="a", type="Person"), predicate="worksAt", object=Node(kind=kEntity, id_or_val="company", type="Company"))
+Triple(subject=Node(kind=kEntity, id_or_val="a", type="Person"), predicate="name", object=Node(kind=kValue, id_or_val="Alex", type=""))
+Triple(subject=Node(kind=kEntity, id_or_val="a", type="Person"), predicate="livesIn", object=Node(kind=kEntity, id_or_val="city1", type="City"))
+Triple(subject=Node(kind=kEntity, id_or_val="a", type="Person"), predicate="status", object=Node(kind=kValue, id_or_val="active", type=""))
+Triple(subject=Node(kind=kEntity, id_or_val="a", type="Person"), predicate="note", object=Node(kind=kValue, id_or_val="a", type=""))
+Triple(subject=Node(kind=kEntity, id_or_val="b", type="Person"), predicate="worksAt", object=Node(kind=kEntity, id_or_val="company", type="Company"))
+Triple(subject=Node(kind=kEntity, id_or_val="b", type="Person"), predicate="name", object=Node(kind=kValue, id_or_val="Alex", type=""))
+Triple(subject=Node(kind=kEntity, id_or_val="b", type="Person"), predicate="livesIn", object=Node(kind=kEntity, id_or_val="city2", type="City"))
+Triple(subject=Node(kind=kEntity, id_or_val="b", type="Person"), predicate="status", object=Node(kind=kValue, id_or_val="active", type=""))
+Triple(subject=Node(kind=kEntity, id_or_val="b", type="Person"), predicate="note", object=Node(kind=kValue, id_or_val="b", type=""))
+Triple(subject=Node(kind=kEntity, id_or_val="a", type="Person"), predicate="worksAt", object=Node(kind=kEntity, id_or_val="company", type="Company"))
+Graph: Graph(vertices=9, entities=5, edges=10, input_triples=11)
+Counts: 9 5 10 11
+Vertex: NodeKind.ENTITY a 'Person'
+Vertex: NodeKind.ENTITY b 'Person'
+Vertex: NodeKind.ENTITY city1 'City'
+Vertex: NodeKind.ENTITY city2 'City'
+Vertex: NodeKind.ENTITY company 'Company'
+Vertex: NodeKind.VALUE Alex ''
+Vertex: NodeKind.VALUE a ''
+Vertex: NodeKind.VALUE active ''
+Vertex: NodeKind.VALUE b ''
+Key: All variable kinds
+GraphKey(root=Variable(kind=kEntity, name="x"), pattern=[PatternTriple(subject=Variable(kind=kEntity, name="x"), predicate="livesIn", object=Variable(kind=kWildcard, name="w")), PatternTriple(subject=Variable(kind=kEntity, name="x"), predicate="name", object=Variable(kind=kValue, name="z")), PatternTriple(subject=Variable(kind=kEntity, name="x"), predicate="status", object=Variable(kind=kConstant, name="active")), PatternTriple(subject=Variable(kind=kEntity, name="x"), predicate="worksAt", object=Variable(kind=kEntity, name="y"))], types={Variable(kind=kEntity, name="x"): "Person", Variable(kind=kEntity, name="y"): "Company", Variable(kind=kWildcard, name="w"): "City"})
+Root: x VarKind.ENTITY
+Types: [('w', 'City'), ('x', 'Person'), ('y', 'Company')]
+Pattern: x worksAt y
+Pattern: x name z
+Pattern: x livesIn w
+Pattern: x status active
+Algorithm: GkValidator
+Options: ['gk_graph', 'gk_graph_path', 'gk_key', 'use_localization', 'use_pairing_filter', 'use_subgraph_reduction']
+Localization: Search within induced root neighborhoods
+Exact holds: False violations: [('a', 'b')]
+L holds: False violations: [('a', 'b')]
+L+P holds: False violations: [('a', 'b')]
+L+P+R holds: False violations: [('a', 'b')]
+Key: Distinct cities
+GraphKey(root=Variable(kind=kEntity, name="x"), pattern=[PatternTriple(subject=Variable(kind=kEntity, name="x"), predicate="livesIn", object=Variable(kind=kEntity, name="y"))], types={Variable(kind=kEntity, name="x"): "Person", Variable(kind=kEntity, name="y"): "City"})
+Root: x VarKind.ENTITY
+Types: [('x', 'Person'), ('y', 'City')]
+Pattern: x livesIn y
+Algorithm: GkValidator
+Options: ['gk_graph', 'gk_graph_path', 'gk_key', 'use_localization', 'use_pairing_filter', 'use_subgraph_reduction']
+Localization: Search within induced root neighborhoods
+Exact holds: True violations: []
+L holds: True violations: []
+L+P holds: True violations: []
+L+P+R holds: True violations: []
+Key: Missing predicate
+GraphKey(root=Variable(kind=kEntity, name="x"), pattern=[PatternTriple(subject=Variable(kind=kEntity, name="x"), predicate="absent", object=Variable(kind=kValue, name="z"))], types={Variable(kind=kEntity, name="x"): "Person"})
+Root: x VarKind.ENTITY
+Types: [('x', 'Person')]
+Pattern: x absent z
+Algorithm: GkValidator
+Options: ['gk_graph', 'gk_graph_path', 'gk_key', 'use_localization', 'use_pairing_filter', 'use_subgraph_reduction']
+Localization: Search within induced root neighborhoods
+Exact holds: True violations: []
+L holds: True violations: []
+L+P holds: True violations: []
+L+P+R holds: True violations: []
+Neighborhoods: Graph(vertices=6, entities=3, edges=5, input_triples=5) Graph(vertices=6, entities=3, edges=5, input_triples=5)
+Pairable: True pairs: 5
+Candidates: Variable(kind=kEntity, name="x") 1 [(Node(kind=kEntity, id_or_val="a", type="Person"), Node(kind=kEntity, id_or_val="b", type="Person"))]
+Candidates: Variable(kind=kEntity, name="y") 1 [(Node(kind=kEntity, id_or_val="company", type="Company"), Node(kind=kEntity, id_or_val="company", type="Company"))]
+Candidates: Variable(kind=kValue, name="z") 1 [(Node(kind=kValue, id_or_val="Alex", type=""), Node(kind=kValue, id_or_val="Alex", type=""))]
+Candidates: Variable(kind=kWildcard, name="w") 1 [(Node(kind=kEntity, id_or_val="city1", type="City"), Node(kind=kEntity, id_or_val="city2", type="City"))]
+Candidates: Variable(kind=kConstant, name="active") 1 [(Node(kind=kValue, id_or_val="active", type=""), Node(kind=kValue, id_or_val="active", type=""))]
+Reduced graph 1 Graph(vertices=5, entities=3, edges=4, input_triples=4)
+Vertices: [Node(kind=kEntity, id_or_val="a", type="Person"), Node(kind=kEntity, id_or_val="city1", type="City"), Node(kind=kEntity, id_or_val="company", type="Company"), Node(kind=kValue, id_or_val="Alex", type=""), Node(kind=kValue, id_or_val="active", type="")]
+Reduced graph 2 Graph(vertices=5, entities=3, edges=4, input_triples=4)
+Vertices: [Node(kind=kEntity, id_or_val="b", type="Person"), Node(kind=kEntity, id_or_val="city2", type="City"), Node(kind=kEntity, id_or_val="company", type="Company"), Node(kind=kValue, id_or_val="Alex", type=""), Node(kind=kValue, id_or_val="active", type="")]
+CSV graph: simple_graph.csv
+subject_id,subject_type,predicate,object_kind,object_id_or_value,object_type
+a,X,p,entity,shared,Y
+b,X,p,entity,shared,Y
+Algorithm: GkValidator
+Options: ['gk_graph', 'gk_graph_path', 'gk_key', 'use_localization', 'use_pairing_filter', 'use_subgraph_reduction']
+Localization: Search within induced root neighborhoods
+Exact holds: False violations: [('a', 'b')]
+L holds: False violations: [('a', 'b')]
+L+P holds: False violations: [('a', 'b')]
+L+P+R holds: False violations: [('a', 'b')]
+Algorithm: GkValidator
+Options: ['gk_graph', 'gk_graph_path', 'gk_key', 'use_localization', 'use_pairing_filter', 'use_subgraph_reduction']
+Localization: Search within induced root neighborhoods
+Exact holds: False violations: [('a', 'b')]
+L holds: False violations: [('a', 'b')]
+L+P holds: False violations: [('a', 'b')]
+L+P+R holds: False violations: [('a', 'b')]
+GK validation examples passed
+'''
+
 snapshots['test_example[basic/verifying_ind_aind.py-None-verifying_ind_aind_output] verifying_ind_aind_output'] = '''==============================================
 In Desbordante, we consider an approximate inclusion dependency (AIND)
 as any inclusion dependency (IND) that utilizes an error metric to measure
